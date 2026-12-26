@@ -1,0 +1,164 @@
+{
+  "conformance_cases": 30,
+  "passed": 30,
+  "pass_rate": 1.0,
+  "cases": [
+    {
+      "case": "initialize returns protocolVersion+serverInfo",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "notifications/initialized sets state, no response",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "tools/list exposes 5 tools with inputSchema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "ping returns empty result",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "list_files works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "read_file works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "search_text finds line",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "word_count correct",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "resources/list lists sandbox files",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "resources/read returns contents",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "malformed JSON -> -32700",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "missing jsonrpc -> -32600",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "batch request -> -32600 (unsupported, stated)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "unknown method -> -32601",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "params not object -> -32602",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "oversized request blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "unknown tool -> isError, no crash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "missing required arg blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "wrong arg type blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "path traversal ../ blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "absolute path escape blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "null byte path blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "symlink escape blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "resource traversal blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "write without approval blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "write with approval succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "approval is single-use (second write blocked)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "approved write still sandboxed (traversal blocked)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "client planner: search task",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "case": "client planner refuses unknown task",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "hard_probes": [
+    "Batch JSON-RPC requests are refused (-32600), not handled \u2014 real MCP transports may not need them, but a strict client sending batches would break.",
+    "No authentication/authorization beyond the sandbox + write approval: any local process that can reach stdio can call read tools. Production MCP needs transport auth.",
+    "search_text reads whole files into memory; a huge sandbox file would blow up. No pagination on tools/resources list.",
+    "Approval is by filename only, not content hash \u2014 approve 'new.txt' and any content for that name passes once."
+  ],
+  "note": "Ceiling: conformance cases were written alongside the server. They prove the stated behaviours, not full MCP spec compliance (no SSE/HTTP transport, no prompts, no sampling, no roots)."
+}

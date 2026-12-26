@@ -1,0 +1,6 @@
+{
+  "search guardrails": "notes.txt:2: Tools need guardrails.",
+  "count words in data.txt": "4",
+  "list files": "data.txt\nescape_link.txt\nnew.txt\nnotes.txt\nplan.md",
+  "refused task": "refused: I can search, read, count words, or list files; writes need human approval first."
+}
