@@ -31,7 +31,7 @@ README, and learning notes are in the repository.
 | # | Project | What it teaches | Status |
 |---|---|---|---|
 | 1 | [AI SQL Assistant](project-01-sql-assistant/) | Schema grounding, NL→SQL parsing, SELECT-only safety validation, bound parameters, execution-accuracy evaluation, clarification/refusal | Built |
-| 2 | Data Cleaning Agent Team | Profiler → issue detector → repair planner → verifier; before/after data-quality score | Planned |
+| 2 | [Data Cleaning Agent Team](project-02-data-cleaning-agent-team/) | Profiler → detector → repair planner → approval-gated cleaner → validator; before/after quality score | Built |
 | 3 | EDA Pipeline Agent | Dataset in, exploratory report + insights out; chart choice and claim checking | Planned |
 | 4 | Code Review Bot | Diff analysis, bug/security/style findings with severity, false-positive control | Planned |
 | 5 | MCP Agent + Multi-Agent MCP | Tool servers/clients, then two agents sharing tools; orchestration and state | Planned |
@@ -81,3 +81,26 @@ Python 3 standard library only. The demo builds the synthetic database,
 runs the evaluation, prints example questions with their generated SQL,
 and writes `outputs/metrics.json`, `outputs/examples.json`, and
 `outputs/schema.sql` inside the project.
+
+## Project 2 results (measured, not claimed)
+
+Five deterministic agents (profiler, detector, repair planner,
+approval-gated cleaner, validator/reporter) over a synthetic customer
+dataset corrupted with 61 known injected errors.
+
+- Detection precision **1.0000**, recall **0.9672** (59/61); the 2 missed
+  are a digit-transposed amount and a wrong-but-valid city — undetectable
+  without a second source of truth.
+- Repair accuracy **30/30** exact restores, **0 false repairs** (a
+  ceiling: fixable kinds were chosen to be fixable).
+- Quality score **86.53 → 92.50**, issues 59 → 26; the remaining 26 are
+  escalated to a human (missing values, ambiguous dates, refund-or-error
+  negatives), so the score honestly stays below 100.
+- Hard probes **6/6 escalated, 0 auto-fixed**; approval gate enforced in
+  code for both applying fixes and writing the cleaned file.
+
+```bash
+cd project-02-data-cleaning-agent-team
+python3 code/data_cleaning_team.py
+python3 -m unittest discover -s code -v
+```

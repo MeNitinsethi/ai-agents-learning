@@ -58,7 +58,7 @@ Architectures series).
 | # | Project | Status |
 |---|---|---|
 | 1 | AI SQL Assistant | Built |
-| 2 | Data Cleaning Agent Team | Planned |
+| 2 | Data Cleaning Agent Team | Built |
 | 3 | EDA Pipeline Agent | Planned |
 | 4 | Code Review Bot | Planned |
 | 5 | MCP Agent + Multi-Agent MCP | Planned |
