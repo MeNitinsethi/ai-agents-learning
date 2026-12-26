@@ -34,7 +34,7 @@ README, and learning notes are in the repository.
 | 2 | [Data Cleaning Agent Team](project-02-data-cleaning-agent-team/) | Profiler → detector → repair planner → approval-gated cleaner → validator; before/after quality score | Built |
 | 3 | [EDA Pipeline Agent](project-03-eda-pipeline-agent/) | Profiling, distributions, outlier-aware correlations, leakage checks, claim-checked insights, approval-gated report | Built |
 | 4 | [Code Review Bot](project-04-code-review-bot/) | AST rules, diff-scoped findings with severity, false-positive control, approval-gated fixes | Built |
-| 5 | MCP Agent + Multi-Agent MCP | Tool servers/clients, then two agents sharing tools; orchestration and state | Planned |
+| 5 | [MCP Agent](project-05-mcp-agent/) | MCP-style JSON-RPC tool server+client, sandboxed read tools, approval-gated write, protocol conformance | Built |
 | 6 | Self-Correcting Code Assistant | Generate → test → read failure → repair loop under a step budget | Planned |
 | 7 | Coding Agent | Repo Q&A and patch proposals behind an approval gate | Planned |
 | 8 | Computer-Use Agent | Sandbox-only screen interaction; high wow, high risk, built late on purpose | Planned |
@@ -151,5 +151,28 @@ Deterministic AST reviewer (20+ rules) over 30 synthetic snippets with
 ```bash
 cd project-04-code-review-bot
 python3 code/code_review_bot.py
+python3 -m unittest discover -s code -v
+```
+
+## Project 5 results (measured, not claimed)
+
+MCP-style JSON-RPC 2.0 tool server + deterministic client (original,
+stdlib only, not a certified MCP server): initialize, tools/list,
+tools/call, resources/list/read, sandboxed read-only tools, and an
+approval-gated single-use write tool.
+
+- Conformance/safety suite **30/30 passed** (ceiling: cases written
+  alongside the server): malformed JSON `-32700`, invalid/batch
+  `-32600`, unknown method `-32601`, bad params `-32602`; path
+  traversal, absolute-path, null-byte, symlink-escape and resource
+  traversal all blocked; unapproved and repeat writes blocked.
+- Honest limits kept in metrics: batch requests refused, no
+  transport auth, approval by filename not content hash, no
+  pagination. A `params: []` falsy-trap bug was caught by tests.
+- Tests **13/13**.
+
+```bash
+cd project-05-mcp-agent
+python3 code/mcp_agent.py
 python3 -m unittest discover -s code -v
 ```

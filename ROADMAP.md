@@ -61,7 +61,7 @@ Architectures series).
 | 2 | Data Cleaning Agent Team | Built |
 | 3 | EDA Pipeline Agent | Built |
 | 4 | Code Review Bot | Built |
-| 5 | MCP Agent + Multi-Agent MCP | Planned |
+| 5 | MCP Agent + Multi-Agent MCP | Built (MCP server+client; multi-agent sharing is the named next step) |
 | 6 | Self-Correcting Code Assistant | Planned |
 | 7 | Coding Agent | Planned |
 | 8 | Computer-Use Agent | Planned |
