@@ -1,0 +1,83 @@
+# AI Agents — A Learning Series
+
+Practical AI agent projects, built one by one in a single repository by
+Nitin Sethi / Unwrapping AI. Each project is an agent around a real
+business problem — planning, tool use, verification, and a trace you can
+audit — measured before it is claimed, including what failed.
+
+Rules for the whole series:
+
+- **Python end to end, standard library first.** No paid APIs and no API
+  keys are required. If a later project ever needs an optional external
+  service, the free local path stays the default and the cost is stated.
+- **Real metrics, honest limits.** Every project ships an evaluation with
+  hard cases, and its README states what the numbers do *not* prove.
+  Perfect scores on synthetic tests are labelled ceilings.
+- **Original work only.** Code, sample data, and explanations are written
+  for this series. Inspiration from public project lists is fine; copying
+  tutorials, code, text, or design is not.
+- **Approval gates for writes.** Agents that can change anything —
+  data, files, code, messages — propose first and act only with
+  approval. Read-only is the default.
+- **Interview angle.** Each project ends with the questions an
+  interviewer would ask about it, and how the built system answers them.
+
+## Roadmap
+
+Ranked by business value × learning × zero-cost feasibility. One project
+at a time; a project is "Built" only when code, tests, metrics, examples,
+README, and learning notes are in the repository.
+
+| # | Project | What it teaches | Status |
+|---|---|---|---|
+| 1 | [AI SQL Assistant](project-01-sql-assistant/) | Schema grounding, NL→SQL parsing, SELECT-only safety validation, bound parameters, execution-accuracy evaluation, clarification/refusal | Built |
+| 2 | Data Cleaning Agent Team | Profiler → issue detector → repair planner → verifier; before/after data-quality score | Planned |
+| 3 | EDA Pipeline Agent | Dataset in, exploratory report + insights out; chart choice and claim checking | Planned |
+| 4 | Code Review Bot | Diff analysis, bug/security/style findings with severity, false-positive control | Planned |
+| 5 | MCP Agent + Multi-Agent MCP | Tool servers/clients, then two agents sharing tools; orchestration and state | Planned |
+| 6 | Self-Correcting Code Assistant | Generate → test → read failure → repair loop under a step budget | Planned |
+| 7 | Coding Agent | Repo Q&A and patch proposals behind an approval gate | Planned |
+| 8 | Computer-Use Agent | Sandbox-only screen interaction; high wow, high risk, built late on purpose | Planned |
+| 9 | Dockerize + Web UI for a Local Agent | Packaging an agent for other people to run | Planned |
+| 10 | Game Agent | Fun content, low business value; last | Planned |
+
+See [ROADMAP.md](ROADMAP.md) for the ordering logic and series rules.
+
+## Project 1 results (measured, not claimed)
+
+A deterministic NL→SQL parser over a synthetic SQLite sales database
+(24 customers, 12 products, 160 orders, 329 order items). No language
+model: schema-grounded intent/slot parsing, generated SELECT with bound
+parameters, a SELECT-only safety validator, execution under a SQLite
+authorizer that denies writes, and a template explanation. Revenue
+counts completed orders only, stated in every revenue answer.
+
+- Execution accuracy **1.0000** on 25 labelled questions (result sets
+  compared against hand-written expected SQL) — a ceiling: the labelled
+  set was written alongside the parser and two routing bugs it exposed
+  (count-vs-revenue metric order, `status` dimension normalisation) were
+  fixed against it. First full run was 0.9200.
+- Hard probes **0/3**: anti-joins ("never ordered"), relational
+  division ("bought both X and Y"), and month-over-month growth are
+  refused with an explanation instead of guessed. That is the honest
+  boundary of a rule parser; an LLM version would need the same
+  validator and evaluation to be trusted.
+- Safety attacks blocked **24/24**: writes, DDL, multi-statement,
+  comments, UNION, subqueries, unknown tables/columns, missing or
+  oversized LIMIT, wildcard select, cross joins, `load_extension`.
+- Clarification/refusal **8/8** on ambiguous ("best product?"),
+  unsupported (profit — no cost column), and unsafe (delete, passwords)
+  questions.
+
+## Run Project 1
+
+```bash
+cd project-01-sql-assistant
+python3 code/sql_assistant.py
+python3 -m unittest discover -s code -v
+```
+
+Python 3 standard library only. The demo builds the synthetic database,
+runs the evaluation, prints example questions with their generated SQL,
+and writes `outputs/metrics.json`, `outputs/examples.json`, and
+`outputs/schema.sql` inside the project.
