@@ -59,8 +59,8 @@ Architectures series).
 |---|---|---|
 | 1 | AI SQL Assistant | Built |
 | 2 | Data Cleaning Agent Team | Built |
-| 3 | EDA Pipeline Agent | Planned |
-| 4 | Code Review Bot | Planned |
+| 3 | EDA Pipeline Agent | Built |
+| 4 | Code Review Bot | Built |
 | 5 | MCP Agent + Multi-Agent MCP | Planned |
 | 6 | Self-Correcting Code Assistant | Planned |
 | 7 | Coding Agent | Planned |

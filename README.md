@@ -32,8 +32,8 @@ README, and learning notes are in the repository.
 |---|---|---|---|
 | 1 | [AI SQL Assistant](project-01-sql-assistant/) | Schema grounding, NL→SQL parsing, SELECT-only safety validation, bound parameters, execution-accuracy evaluation, clarification/refusal | Built |
 | 2 | [Data Cleaning Agent Team](project-02-data-cleaning-agent-team/) | Profiler → detector → repair planner → approval-gated cleaner → validator; before/after quality score | Built |
-| 3 | EDA Pipeline Agent | Dataset in, exploratory report + insights out; chart choice and claim checking | Planned |
-| 4 | Code Review Bot | Diff analysis, bug/security/style findings with severity, false-positive control | Planned |
+| 3 | [EDA Pipeline Agent](project-03-eda-pipeline-agent/) | Profiling, distributions, outlier-aware correlations, leakage checks, claim-checked insights, approval-gated report | Built |
+| 4 | [Code Review Bot](project-04-code-review-bot/) | AST rules, diff-scoped findings with severity, false-positive control, approval-gated fixes | Built |
 | 5 | MCP Agent + Multi-Agent MCP | Tool servers/clients, then two agents sharing tools; orchestration and state | Planned |
 | 6 | Self-Correcting Code Assistant | Generate → test → read failure → repair loop under a step budget | Planned |
 | 7 | Coding Agent | Repo Q&A and patch proposals behind an approval gate | Planned |
@@ -102,5 +102,54 @@ dataset corrupted with 61 known injected errors.
 ```bash
 cd project-02-data-cleaning-agent-team
 python3 code/data_cleaning_team.py
+python3 -m unittest discover -s code -v
+```
+
+## Project 3 results (measured, not claimed)
+
+Eight deterministic stages (profiler → distributions → outliers →
+correlations → leakage → insights → claim checker → approval-gated
+report) over a synthetic 400-row orders dataset with 12 planted
+patterns.
+
+- Patterns detected **12/12** (ceiling). Sessions→revenue **r = 0.735**
+  after excluding IQR-flagged target rows vs **0.365** raw — 8 injected
+  outliers nearly halved the correlation on the first run.
+- Outliers recall **1.0000**, precision **0.6154** (genuine tail rows
+  flagged for inspection, never auto-deleted). Leakage/useless flags
+  precision/recall **1.0000/1.0000**, including post-outcome
+  `churn_reason`.
+- Claim checker **13/13** true insights verified by recomputation,
+  **4/4** planted false claims rejected (including causal wording).
+  Chart choice **8/8**.
+- Hard probes **missed and kept**: U-shaped age→satisfaction
+  (Pearson r = 0.182) and Simpson's paradox (overall r = −0.892,
+  within-channel +1.000).
+
+```bash
+cd project-03-eda-pipeline-agent
+python3 code/eda_pipeline_agent.py
+python3 -m unittest discover -s code -v
+```
+
+## Project 4 results (measured, not claimed)
+
+Deterministic AST reviewer (20+ rules) over 30 synthetic snippets with
+24 planted issues, diff-scoped review, and approval-gated fixes.
+
+- Precision **1.0000**, recall **1.0000** on the main corpus — a ceiling:
+  the corpus was written alongside the rules. Clean patterns
+  (parameterised SQL, env secret, `shell=False`, `with open`,
+  `ast.literal_eval`) correctly produce no findings.
+- Hard probes **precision 0.0 / recall 0.0**, kept in the metrics:
+  aliasing (`runner = eval`), `getattr` dispatch, and SQL built in a
+  variable are missed (no taint tracking); md5-as-checksum and
+  dice-roll `random` are false positives (context-blind rules).
+- Approval gate enforced: unapproved fix application raises; demo
+  findings **6 → 5** after the approved style fix. Tests **20/20**.
+
+```bash
+cd project-04-code-review-bot
+python3 code/code_review_bot.py
 python3 -m unittest discover -s code -v
 ```
