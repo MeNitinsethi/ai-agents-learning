@@ -35,7 +35,7 @@ README, and learning notes are in the repository.
 | 3 | [EDA Pipeline Agent](project-03-eda-pipeline-agent/) | Profiling, distributions, outlier-aware correlations, leakage checks, claim-checked insights, approval-gated report | Built |
 | 4 | [Code Review Bot](project-04-code-review-bot/) | AST rules, diff-scoped findings with severity, false-positive control, approval-gated fixes | Built |
 | 5 | [MCP Agent](project-05-mcp-agent/) | MCP-style JSON-RPC tool server+client, sandboxed read tools, approval-gated write, protocol conformance | Built |
-| 6 | Self-Correcting Code Assistant | Generate → test → read failure → repair loop under a step budget | Planned |
+| 6 | [Self-Correcting Code Assistant](project-06-self-correcting-code-assistant/) | Generate → test in sandbox → classify failure → repair loop under a step budget, content-hash approval gate | Built |
 | 7 | Coding Agent | Repo Q&A and patch proposals behind an approval gate | Planned |
 | 8 | Computer-Use Agent | Sandbox-only screen interaction; high wow, high risk, built late on purpose | Planned |
 | 9 | Dockerize + Web UI for a Local Agent | Packaging an agent for other people to run | Planned |
@@ -174,5 +174,29 @@ approval-gated single-use write tool.
 ```bash
 cd project-05-mcp-agent
 python3 code/mcp_agent.py
+python3 -m unittest discover -s code -v
+```
+
+## Project 6 results (measured, not claimed)
+
+Generate → test in a sandboxed subprocess (hard timeout) → classify
+the failure → repair, under a step budget. The proposer is a
+deterministic pattern library (naive rung first), stated plainly:
+this measures the loop, not a model.
+
+- First-try pass **4/20 (20%)**; after correction **20/20 (100%)**;
+  average **1.8 iterations**. Hidden tests **20/20** tasks.
+- Failure classes repaired include off-by-N, case mismatch,
+  right-items-wrong-order, empty-input `ZeroDivisionError`, and
+  **1 infinite loop killed by timeout** then repaired.
+- Hard probes **5/5**: contradictory spec and unknown intent
+  refused at 0 iterations, injection-style name refused, budget
+  exhaustion escalates, visible-pass/hidden-fail overfit recorded.
+- Approval gate upgraded from Project 5: exact content hash,
+  single-use. Tests **15/15**.
+
+```bash
+cd project-06-self-correcting-code-assistant
+python3 code/self_correcting_assistant.py
 python3 -m unittest discover -s code -v
 ```
