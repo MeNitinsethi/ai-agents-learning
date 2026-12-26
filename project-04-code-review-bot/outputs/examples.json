@@ -1,0 +1,397 @@
+{
+  "demo_source": "import os, pickle\npassword = 'hunter2-secret'\ndef load(blob, cache=[]):\n    data = pickle.loads(blob)\n    if data == None:\n        print('empty')\n    return data\n",
+  "demo_findings": [
+    {
+      "rule": "hardcoded-secret",
+      "category": "security",
+      "severity": "critical",
+      "line": 2,
+      "message": "'password' is assigned a literal secret in source.",
+      "fix": "Load it from the environment / a secret manager and rotate the exposed value.",
+      "auto_fixable": false
+    },
+    {
+      "rule": "unsafe-deserialize",
+      "category": "security",
+      "severity": "critical",
+      "line": 4,
+      "message": "pickle.loads() deserialises untrusted data unsafely.",
+      "fix": "Use a safe format (JSON) or yaml.safe_load.",
+      "auto_fixable": false
+    },
+    {
+      "rule": "mutable-default",
+      "category": "bug",
+      "severity": "high",
+      "line": 3,
+      "message": "Mutable default argument in load() is shared across calls.",
+      "fix": "Default to None and create the value inside.",
+      "auto_fixable": false
+    },
+    {
+      "rule": "unused-import",
+      "category": "style",
+      "severity": "low",
+      "line": 1,
+      "message": "Imported 'os' is never used.",
+      "fix": "Remove the import.",
+      "auto_fixable": true
+    },
+    {
+      "rule": "eq-none",
+      "category": "style",
+      "severity": "low",
+      "line": 5,
+      "message": "Compare to None with 'is' / 'is not', not == / !=.",
+      "fix": "Use 'is None' / 'is not None'.",
+      "auto_fixable": true
+    },
+    {
+      "rule": "print-statement",
+      "category": "style",
+      "severity": "low",
+      "line": 6,
+      "message": "print() left in code; use logging in production paths.",
+      "fix": "Replace with logging.",
+      "auto_fixable": false
+    }
+  ],
+  "proposed_fix_diff_note": "Only auto-fixable style fixes are proposed as code; security/bug findings carry a human fix instruction.",
+  "proposed_source": "import os, pickle\npassword = 'hunter2-secret'\ndef load(blob, cache=[]):\n    data = pickle.loads(blob)\n    if data is None:\n        print('empty')\n    return data\n",
+  "corpus_details": [
+    {
+      "snippet": "eval-user-input",
+      "category": "security",
+      "expected": [
+        "eval-exec"
+      ],
+      "found": [
+        "eval-exec"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "exec-block",
+      "category": "security",
+      "expected": [
+        "eval-exec"
+      ],
+      "found": [
+        "eval-exec"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "os-system",
+      "category": "security",
+      "expected": [
+        "shell-command"
+      ],
+      "found": [
+        "shell-command"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "shell-true",
+      "category": "security",
+      "expected": [
+        "shell-true"
+      ],
+      "found": [
+        "shell-true"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "pickle-loads",
+      "category": "security",
+      "expected": [
+        "unsafe-deserialize"
+      ],
+      "found": [
+        "unsafe-deserialize"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "yaml-load",
+      "category": "security",
+      "expected": [
+        "unsafe-deserialize"
+      ],
+      "found": [
+        "unsafe-deserialize"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "sql-fstring",
+      "category": "security",
+      "expected": [
+        "sql-injection"
+      ],
+      "found": [
+        "sql-injection"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "sql-concat",
+      "category": "security",
+      "expected": [
+        "sql-injection"
+      ],
+      "found": [
+        "sql-injection"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "hardcoded-password",
+      "category": "security",
+      "expected": [
+        "hardcoded-secret"
+      ],
+      "found": [
+        "hardcoded-secret"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "hardcoded-api-key",
+      "category": "security",
+      "expected": [
+        "hardcoded-secret",
+        "print-statement"
+      ],
+      "found": [
+        "hardcoded-secret",
+        "print-statement"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "weak-hash",
+      "category": "security",
+      "expected": [
+        "weak-hash"
+      ],
+      "found": [
+        "weak-hash"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "weak-random-token",
+      "category": "security",
+      "expected": [
+        "weak-random"
+      ],
+      "found": [
+        "weak-random"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "mutable-default",
+      "category": "bug",
+      "expected": [
+        "mutable-default"
+      ],
+      "found": [
+        "mutable-default"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "bare-except",
+      "category": "bug",
+      "expected": [
+        "bare-except"
+      ],
+      "found": [
+        "bare-except"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "swallowed",
+      "category": "bug",
+      "expected": [
+        "swallowed-exception"
+      ],
+      "found": [
+        "swallowed-exception"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "is-literal",
+      "category": "bug",
+      "expected": [
+        "is-literal"
+      ],
+      "found": [
+        "is-literal"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "open-no-with",
+      "category": "bug",
+      "expected": [
+        "open-without-with"
+      ],
+      "found": [
+        "open-without-with"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "assert-validation",
+      "category": "bug",
+      "expected": [
+        "assert-validation"
+      ],
+      "found": [
+        "assert-validation"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "eq-none",
+      "category": "style",
+      "expected": [
+        "eq-none"
+      ],
+      "found": [
+        "eq-none"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "unused-import",
+      "category": "style",
+      "expected": [
+        "unused-import"
+      ],
+      "found": [
+        "unused-import"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "wildcard-import",
+      "category": "style",
+      "expected": [
+        "wildcard-import"
+      ],
+      "found": [
+        "wildcard-import"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "print-left",
+      "category": "style",
+      "expected": [
+        "print-statement"
+      ],
+      "found": [
+        "print-statement"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "todo-left",
+      "category": "style",
+      "expected": [
+        "todo-left"
+      ],
+      "found": [
+        "todo-left"
+      ],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-parameterised-sql",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-env-secret",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-subprocess-list",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-with-open",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-literal-eval",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-is-none",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    },
+    {
+      "snippet": "clean-specific-except",
+      "category": "clean",
+      "expected": [],
+      "found": [],
+      "false_positives": [],
+      "false_negatives": []
+    }
+  ]
+}
