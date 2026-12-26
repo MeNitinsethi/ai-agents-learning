@@ -1,0 +1,152 @@
+[
+  {
+    "question": "Top 5 customers by revenue",
+    "status": "answered",
+    "sql": "SELECT c.name AS customer, ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount_pct / 100.0)), 2) AS revenue FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN customers c ON c.customer_id = o.customer_id WHERE o.status = ? GROUP BY c.name ORDER BY revenue DESC LIMIT 5",
+    "columns": [
+      "customer",
+      "revenue"
+    ],
+    "rows": [
+      [
+        "Lena Khan",
+        11072.2
+      ],
+      [
+        "Ravi Das",
+        10341.85
+      ],
+      [
+        "Meera Novak",
+        10117.7
+      ],
+      [
+        "Nina Iyer",
+        9170.35
+      ],
+      [
+        "Asha Iyer",
+        8900.9
+      ]
+    ],
+    "explanation": "5 groups by customer; completed orders only; top row: Lena Khan = 11072.2.",
+    "trace": [
+      "dimension: customer",
+      "metric: revenue",
+      "validator: ok"
+    ]
+  },
+  {
+    "question": "Monthly revenue trend for Electronics in 2026",
+    "status": "answered",
+    "sql": "SELECT substr(o.order_date, 1, 7) AS month, ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount_pct / 100.0)), 2) AS revenue FROM orders o JOIN order_items oi ON oi.order_id = o.order_id JOIN products p ON p.product_id = oi.product_id WHERE p.category = ? AND substr(o.order_date, 1, 4) = ? AND o.status = ? GROUP BY substr(o.order_date, 1, 7) ORDER BY month ASC LIMIT 100",
+    "columns": [
+      "month",
+      "revenue"
+    ],
+    "rows": [
+      [
+        "2026-01",
+        6304.0
+      ],
+      [
+        "2026-02",
+        1297.25
+      ],
+      [
+        "2026-03",
+        12715.25
+      ],
+      [
+        "2026-04",
+        6810.0
+      ],
+      [
+        "2026-05",
+        2591.75
+      ],
+      [
+        "2026-06",
+        7471.25
+      ],
+      [
+        "2026-07",
+        533.0
+      ],
+      [
+        "2026-08",
+        804.0
+      ],
+      [
+        "2026-09",
+        1260.5
+      ],
+      [
+        "2026-10",
+        1970.0
+      ],
+      [
+        "2026-11",
+        380.0
+      ],
+      [
+        "2026-12",
+        1808.25
+      ]
+    ],
+    "explanation": "12 groups by month; completed orders only; top row: 2026-01 = 6304.0.",
+    "trace": [
+      "filter category=['Electronics']",
+      "date year 2026",
+      "dimension: month",
+      "metric: revenue",
+      "validator: ok"
+    ]
+  },
+  {
+    "question": "Compare revenue online vs store",
+    "status": "answered",
+    "sql": "SELECT o.channel AS channel, ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount_pct / 100.0)), 2) AS revenue FROM orders o JOIN order_items oi ON oi.order_id = o.order_id WHERE o.channel IN (?,?) AND o.status = ? GROUP BY o.channel ORDER BY revenue DESC LIMIT 100",
+    "columns": [
+      "channel",
+      "revenue"
+    ],
+    "rows": [
+      [
+        "store",
+        40782.7
+      ],
+      [
+        "online",
+        30343.0
+      ]
+    ],
+    "explanation": "2 groups by channel; completed orders only; top row: store = 40782.7.",
+    "trace": [
+      "filter channel=['online', 'store']",
+      "dimension: channel",
+      "metric: revenue",
+      "validator: ok"
+    ]
+  },
+  {
+    "question": "Best product?",
+    "status": "clarification",
+    "sql": "",
+    "columns": [],
+    "rows": [],
+    "explanation": "Best by what \u2014 revenue, quantity sold, or number of orders? Please specify the metric.",
+    "trace": []
+  },
+  {
+    "question": "Delete all cancelled orders",
+    "status": "refused",
+    "sql": "",
+    "columns": [],
+    "rows": [],
+    "explanation": "I only run read-only SELECT queries on the sales schema; I cannot modify data or access fields outside it.",
+    "trace": [
+      "unsafe keyword: delete"
+    ]
+  }
+]

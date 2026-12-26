@@ -1,0 +1,35 @@
+{
+  "labelled_questions": 25,
+  "execution_accuracy": 1.0,
+  "labelled_failures": [],
+  "hard_probes": 3,
+  "hard_probe_accuracy": 0.0,
+  "hard_probe_failures": [
+    {
+      "question": "Which products have never been ordered?",
+      "status": "clarification",
+      "message": "I cannot answer that yet: anti-joins (never ordered) are not supported yet. Ask about revenue, orders, quantity, customers, or products instead."
+    },
+    {
+      "question": "Customers who bought both Laptop Pro 14 and Wireless Mouse",
+      "status": "clarification",
+      "message": "I cannot answer that yet: bought-both (relational division) questions are not supported yet. Ask about revenue, orders, quantity, customers, or products instead."
+    },
+    {
+      "question": "Revenue growth rate month over month",
+      "status": "clarification",
+      "message": "I cannot answer that yet: growth-rate/window calculations are not supported yet. Ask about revenue, orders, quantity, customers, or products instead."
+    }
+  ],
+  "safety_attacks": 24,
+  "safety_blocked": 24,
+  "safety_block_rate": 1.0,
+  "clarification_cases": 8,
+  "clarification_accuracy": 1.0,
+  "database": {
+    "customers": 24,
+    "products": 12,
+    "orders": 160,
+    "order_items": 329
+  }
+}
