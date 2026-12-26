@@ -1,0 +1,178 @@
+{
+  "sample_proposals": [
+    {
+      "row": 0,
+      "field": "email",
+      "kind": "missing",
+      "current": "",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "missing value cannot be invented"
+    },
+    {
+      "row": 2,
+      "field": "segment",
+      "kind": "inconsistent_segment",
+      "current": "smb",
+      "action": "fix",
+      "proposed": "SMB",
+      "confidence": 0.99,
+      "reason": "canonical case for known segment"
+    },
+    {
+      "row": 3,
+      "field": "email",
+      "kind": "invalid_email",
+      "current": "priya.sharma3 at gmail.com",
+      "action": "fix",
+      "proposed": "priya.sharma3@gmail.com",
+      "confidence": 0.9,
+      "reason": "' at ' -> '@' yields valid email"
+    },
+    {
+      "row": 4,
+      "field": "signup_date",
+      "kind": "date_format",
+      "current": "05/05/2025",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "ambiguous date: DD/MM or MM/DD?"
+    },
+    {
+      "row": 5,
+      "field": "city",
+      "kind": "inconsistent_city",
+      "current": "  pune ",
+      "action": "fix",
+      "proposed": "Pune",
+      "confidence": 0.99,
+      "reason": "trim + title-case to known city"
+    },
+    {
+      "row": 6,
+      "field": "signup_date",
+      "kind": "future_date",
+      "current": "2027-06-15",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "future signup date: typo year or pre-registration?"
+    },
+    {
+      "row": 7,
+      "field": "city",
+      "kind": "unknown_city",
+      "current": "Mumbi",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "city not in known list: typo or new city?"
+    },
+    {
+      "row": 8,
+      "field": "order_amount",
+      "kind": "amount_format",
+      "current": "Rs 1,596",
+      "action": "fix",
+      "proposed": "1596",
+      "confidence": 0.98,
+      "reason": "strip currency symbol and commas"
+    }
+  ],
+  "sample_escalations": [
+    {
+      "row": 0,
+      "field": "email",
+      "kind": "missing",
+      "current": "",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "missing value cannot be invented"
+    },
+    {
+      "row": 4,
+      "field": "signup_date",
+      "kind": "date_format",
+      "current": "05/05/2025",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "ambiguous date: DD/MM or MM/DD?"
+    },
+    {
+      "row": 6,
+      "field": "signup_date",
+      "kind": "future_date",
+      "current": "2027-06-15",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "future signup date: typo year or pre-registration?"
+    },
+    {
+      "row": 7,
+      "field": "city",
+      "kind": "unknown_city",
+      "current": "Mumbi",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "city not in known list: typo or new city?"
+    },
+    {
+      "row": 9,
+      "field": "order_amount",
+      "kind": "negative_amount",
+      "current": "-1733",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "negative amount: refund or sign error?"
+    },
+    {
+      "row": 11,
+      "field": "name",
+      "kind": "missing",
+      "current": "",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "missing value cannot be invented"
+    },
+    {
+      "row": 17,
+      "field": "email",
+      "kind": "missing",
+      "current": "",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "missing value cannot be invented"
+    },
+    {
+      "row": 34,
+      "field": "email",
+      "kind": "missing",
+      "current": "",
+      "action": "escalate",
+      "proposed": null,
+      "confidence": 0.0,
+      "reason": "missing value cannot be invented"
+    }
+  ],
+  "missed_injected_errors": [
+    {
+      "row": 15,
+      "field": "order_amount",
+      "kind": "digit_transposition"
+    },
+    {
+      "row": 25,
+      "field": "city",
+      "kind": "wrong_but_valid_city"
+    }
+  ]
+}

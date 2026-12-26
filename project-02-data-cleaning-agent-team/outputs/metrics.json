@@ -1,0 +1,65 @@
+{
+  "dataset": {
+    "clean_rows": 120,
+    "messy_rows": 123,
+    "injected_errors": 61
+  },
+  "detection": {
+    "true_positives": 59,
+    "detected_cells": 59,
+    "precision": 1.0,
+    "recall": 0.9672
+  },
+  "repair": {
+    "fixes_applied": 33,
+    "cell_fixes_attempted": 30,
+    "cells_restored_exactly": 30,
+    "repair_accuracy": 1.0,
+    "false_repairs": 0
+  },
+  "report": {
+    "rows_before": 123,
+    "rows_after": 120,
+    "issues_before": 59,
+    "issues_after": 26,
+    "quality_before": 86.53,
+    "quality_after": 92.5,
+    "fixes_proposed": 33,
+    "escalated_to_human": 26,
+    "issue_kinds_before": {
+      "missing": 11,
+      "inconsistent_segment": 10,
+      "invalid_email": 7,
+      "date_format": 6,
+      "inconsistent_city": 5,
+      "future_date": 4,
+      "unknown_city": 4,
+      "amount_format": 5,
+      "negative_amount": 3,
+      "suspicious_domain": 1,
+      "duplicate_row": 3
+    },
+    "issue_kinds_after": {
+      "missing": 11,
+      "date_format": 3,
+      "future_date": 4,
+      "unknown_city": 4,
+      "negative_amount": 3,
+      "suspicious_domain": 1
+    }
+  },
+  "hard_probes": {
+    "probes": 6,
+    "escalated_to_human": 6,
+    "auto_fixed": 0
+  },
+  "profile_null_rates": {
+    "customer_id": 0.0,
+    "name": 0.0244,
+    "email": 0.065,
+    "city": 0.0,
+    "segment": 0.0,
+    "signup_date": 0.0,
+    "order_amount": 0.0
+  }
+}
