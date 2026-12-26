@@ -1,0 +1,83 @@
+{
+  "insights": [
+    "sessions has a strong positive correlation with revenue (r=0.735).",
+    "ad_spend has a moderate positive correlation with revenue (r=0.5286).",
+    "Mumbai has the highest mean revenue (1079.89) among cities with 30+ rows.",
+    "age is missing in 3.5% of rows; decide imputation before modelling.",
+    "ad_spend is right-skewed (skewness 2.288); report median, not just mean.",
+    "satisfaction is right-skewed (skewness 2.582); report median, not just mean.",
+    "13 revenue values sit outside the IQR fence [-75.75, 1975.98]; inspect before deleting.",
+    "Do not use customer_id as a feature: id_like_unique.",
+    "Do not use revenue_after_tax as a feature: target_leakage_r>=0.98.",
+    "Do not use currency as a feature: constant.",
+    "Do not use promo_flag as a feature: near_constant.",
+    "Do not use sessions_copy as a feature: duplicate_of_sessions.",
+    "Do not use churn_reason as a feature: post_outcome_of_churned."
+  ],
+  "leakage_flags": [
+    {
+      "column": "customer_id",
+      "reason": "id_like_unique"
+    },
+    {
+      "column": "revenue_after_tax",
+      "reason": "target_leakage_r>=0.98",
+      "r": 1.0
+    },
+    {
+      "column": "currency",
+      "reason": "constant"
+    },
+    {
+      "column": "promo_flag",
+      "reason": "near_constant",
+      "top_share": 0.9875
+    },
+    {
+      "column": "sessions_copy",
+      "reason": "duplicate_of_sessions"
+    },
+    {
+      "column": "churn_reason",
+      "reason": "post_outcome_of_churned"
+    }
+  ],
+  "top_correlations": [
+    {
+      "column": "revenue_after_tax",
+      "r": 1.0,
+      "strength": "strong",
+      "direction": "positive"
+    },
+    {
+      "column": "sessions",
+      "r": 0.735,
+      "strength": "strong",
+      "direction": "positive"
+    },
+    {
+      "column": "sessions_copy",
+      "r": 0.735,
+      "strength": "strong",
+      "direction": "positive"
+    },
+    {
+      "column": "ad_spend",
+      "r": 0.5286,
+      "strength": "moderate",
+      "direction": "positive"
+    },
+    {
+      "column": "churned",
+      "r": -0.3631,
+      "strength": "weak",
+      "direction": "negative"
+    }
+  ],
+  "city_mean_revenue": {
+    "Bengaluru": 940.72,
+    "Mumbai": 1079.89,
+    "Pune": 814.96,
+    "Delhi": 932.35
+  }
+}

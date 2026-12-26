@@ -1,0 +1,96 @@
+{
+  "dataset": {
+    "rows": 400,
+    "columns": 15,
+    "injected_outliers": 8
+  },
+  "pattern_detection": {
+    "planted": 12,
+    "detected": 12,
+    "recall": 1.0,
+    "per_pattern": {
+      "strong_positive_sessions_revenue": true,
+      "moderate_positive_ad_spend_revenue": true,
+      "mumbai_highest_mean_revenue": true,
+      "ad_spend_right_skewed": true,
+      "age_missing_values": true,
+      "constant_currency": true,
+      "near_constant_promo_flag": true,
+      "duplicate_sessions_copy": true,
+      "leakage_revenue_after_tax": true,
+      "post_outcome_churn_reason": true,
+      "id_customer_id": true,
+      "revenue_outliers_present": true
+    }
+  },
+  "correlations_with_revenue": {
+    "revenue_after_tax": 1.0,
+    "sessions": 0.735,
+    "sessions_copy": 0.735,
+    "ad_spend": 0.5286,
+    "churned": -0.3631,
+    "age": -0.0347,
+    "satisfaction": 0.0265,
+    "discount_pct": -0.0037,
+    "promo_flag": -0.0013
+  },
+  "city_mean_revenue": {
+    "Bengaluru": 940.72,
+    "Mumbai": 1079.89,
+    "Pune": 814.96,
+    "Delhi": 932.35
+  },
+  "outliers_iqr": {
+    "flagged": 13,
+    "true_positives": 8,
+    "precision": 0.6154,
+    "recall": 1.0,
+    "fence": [
+      -75.75,
+      1975.98
+    ]
+  },
+  "leakage_and_useless": {
+    "flagged": [
+      "churn_reason",
+      "currency",
+      "customer_id",
+      "promo_flag",
+      "revenue_after_tax",
+      "sessions_copy"
+    ],
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "claim_checker": {
+    "true_insights": 13,
+    "true_passed": 13,
+    "false_claims_planted": 4,
+    "false_rejected": 4
+  },
+  "chart_choice": {
+    "cases": 8,
+    "correct": 8
+  },
+  "hard_probes": {
+    "u_shape_age_satisfaction": {
+      "pearson_r": 0.1817,
+      "detected": false,
+      "note": "U-shape planted; Pearson is blind to it. Miss kept."
+    },
+    "simpson_discount_revenue": {
+      "overall_r": -0.8921,
+      "within_channel_r": {
+        "paid": 1.0,
+        "organic": 1.0
+      },
+      "detected": false,
+      "note": "Overall negative, within-channel positive. Pipeline does no subgroup reversal test. Miss kept."
+    },
+    "small_group_suppression": {
+      "tiny_group_suppressed": true,
+      "note": "Groups under 30 rows get no mean claim."
+    },
+    "causal_wording_rejected": true
+  }
+}
