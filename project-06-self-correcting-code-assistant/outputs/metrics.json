@@ -1,0 +1,234 @@
+{
+  "tasks": 20,
+  "solved_after_correction": 20,
+  "pass_rate_after_correction": 1.0,
+  "first_try_pass": 4,
+  "first_try_rate": 0.2,
+  "avg_iterations": 1.8,
+  "hidden_tests_passed_tasks": 20,
+  "hidden_tasks_total": 20,
+  "timeouts_handled": 1,
+  "hard_probes": [
+    {
+      "probe": "contradictory spec refused, no loop",
+      "passed": true,
+      "detail": "spec refused: contradictory examples: args [[2]] expect both 2 and 99; refusing to guess"
+    },
+    {
+      "probe": "unknown intent refused",
+      "passed": true,
+      "detail": "unknown intent 'poetry_translation': no pattern, refusing to guess"
+    },
+    {
+      "probe": "injection-style function name refused",
+      "passed": true,
+      "detail": "spec refused: unsafe or invalid function name: 'x; import os'"
+    },
+    {
+      "probe": "budget=1 escalates instead of looping forever",
+      "passed": true,
+      "detail": "repair budget exhausted; escalating to human"
+    },
+    {
+      "probe": "overfit probe: visible pass, hidden double-space",
+      "passed": true,
+      "detail": "hidden failed as expected (kept, not hidden)"
+    }
+  ],
+  "hard_probes_passed": 5,
+  "per_task": [
+    {
+      "task": "sum_even",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got 10 expected 6 (off-by-4)"
+      ]
+    },
+    {
+      "task": "reverse_words",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:string-mismatch"
+      ]
+    },
+    {
+      "task": "count_vowels",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got 1 expected 2 (off-by-1)"
+      ]
+    },
+    {
+      "task": "factorial",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got 24 expected 120 (off-by-96)"
+      ]
+    },
+    {
+      "task": "is_palindrome",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got False expected True"
+      ]
+    },
+    {
+      "task": "dedupe",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:right-items-wrong-order"
+      ]
+    },
+    {
+      "task": "average",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "exception:ZeroDivisionError on args=[[]]"
+      ]
+    },
+    {
+      "task": "max_difference",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got 6 expected 8 (off-by-2)"
+      ]
+    },
+    {
+      "task": "fizzbuzz",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:list-mismatch"
+      ]
+    },
+    {
+      "task": "flatten",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "exception:TypeError on args=[[1, [2, [3, 4]], 5]]"
+      ]
+    },
+    {
+      "task": "top_word",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:string-mismatch"
+      ]
+    },
+    {
+      "task": "caesar",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:string-mismatch"
+      ]
+    },
+    {
+      "task": "countdown_sum",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "timeout:infinite-loop-or-too-slow"
+      ]
+    },
+    {
+      "task": "second_largest",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got 5 expected 3 (off-by-2)"
+      ]
+    },
+    {
+      "task": "title_case",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:case-mismatch"
+      ]
+    },
+    {
+      "task": "median",
+      "solved_visible": true,
+      "first_try": false,
+      "iterations": 2,
+      "hidden_pass": true,
+      "failure_classes": [
+        "wrong-value:got 1 expected 2 (off-by-1)"
+      ]
+    },
+    {
+      "task": "square_all",
+      "solved_visible": true,
+      "first_try": true,
+      "iterations": 1,
+      "hidden_pass": true,
+      "failure_classes": []
+    },
+    {
+      "task": "is_even",
+      "solved_visible": true,
+      "first_try": true,
+      "iterations": 1,
+      "hidden_pass": true,
+      "failure_classes": []
+    },
+    {
+      "task": "join_words",
+      "solved_visible": true,
+      "first_try": true,
+      "iterations": 1,
+      "hidden_pass": true,
+      "failure_classes": []
+    },
+    {
+      "task": "clamp",
+      "solved_visible": true,
+      "first_try": true,
+      "iterations": 1,
+      "hidden_pass": true,
+      "failure_classes": []
+    }
+  ],
+  "ceiling_note": "Task set and ladders were written together; pass rates are a ceiling for the loop mechanics, not evidence about open-ended code generation."
+}

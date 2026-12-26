@@ -1,0 +1,94 @@
+{
+  "traces": [
+    {
+      "task": "sum_even",
+      "attempts": [
+        {
+          "rung": 0,
+          "label": "naive: sums everything",
+          "status": "failed",
+          "failure_class": "wrong-value:got 10 expected 6 (off-by-4)"
+        },
+        {
+          "rung": 1,
+          "label": "filter evens",
+          "status": "passed",
+          "failure_class": null
+        }
+      ],
+      "final_code": "def sum_even(nums):\n    return sum(n for n in nums if n % 2 == 0)\n"
+    },
+    {
+      "task": "reverse_words",
+      "attempts": [
+        {
+          "rung": 0,
+          "label": "naive: reverses characters",
+          "status": "failed",
+          "failure_class": "wrong-value:string-mismatch"
+        },
+        {
+          "rung": 1,
+          "label": "split, reverse, join",
+          "status": "passed",
+          "failure_class": null
+        }
+      ],
+      "final_code": "def reverse_words(s):\n    return ' '.join(s.split()[::-1])\n"
+    },
+    {
+      "task": "count_vowels",
+      "attempts": [
+        {
+          "rung": 0,
+          "label": "naive: lowercase vowels only",
+          "status": "failed",
+          "failure_class": "wrong-value:got 1 expected 2 (off-by-1)"
+        },
+        {
+          "rung": 1,
+          "label": "case-insensitive",
+          "status": "passed",
+          "failure_class": null
+        }
+      ],
+      "final_code": "def count_vowels(s):\n    return sum(1 for c in s.lower() if c in 'aeiou')\n"
+    },
+    {
+      "task": "factorial",
+      "attempts": [
+        {
+          "rung": 0,
+          "label": "naive: range stops early (off by one)",
+          "status": "failed",
+          "failure_class": "wrong-value:got 24 expected 120 (off-by-96)"
+        },
+        {
+          "rung": 1,
+          "label": "inclusive range",
+          "status": "passed",
+          "failure_class": null
+        }
+      ],
+      "final_code": "def factorial(n):\n    r = 1\n    for i in range(1, n + 1):\n        r *= i\n    return r\n"
+    },
+    {
+      "task": "is_palindrome",
+      "attempts": [
+        {
+          "rung": 0,
+          "label": "naive: exact string compare",
+          "status": "failed",
+          "failure_class": "wrong-value:got False expected True"
+        },
+        {
+          "rung": 1,
+          "label": "normalise case and spaces",
+          "status": "passed",
+          "failure_class": null
+        }
+      ],
+      "final_code": "def is_palindrome(s):\n    t = ''.join(c.lower() for c in s if c.isalnum())\n    return t == t[::-1]\n"
+    }
+  ]
+}
